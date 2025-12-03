@@ -1,0 +1,14 @@
+2025-11-24 10:05:11 API: Received POST /login request
+2025-11-24 10:05:12 AUTH: Starting credential validation
+2025-11-24 10:05:12 AUTH: Calling user_service.get_user( id=42 )
+2025-11-24 10:05:13 DB: Executing SQL -> SELECT * FROM users WHERE id=42
+2025-11-24 10:05:13 DB: Query returned 1 row
+2025-11-24 10:05:14 AUTH: Password mismatch detected
+2025-11-24 10:05:14 AUTH: Emitting event -> login_failed
+2025-11-24 10:05:15 NOTIFY: Sending email to user
+2025-11-24 10:05:15 SMTP: connecting to smtp.mailserver.com
+2025-11-24 10:05:16 SMTP: email delivery failed -> timeout
+2025-11-24 10:05:16 NOTIFY: retry email logic triggered
+2025-11-24 10:05:17 NOTIFY: email successfully delivered
+2025-11-24 10:05:18 API: Responded with status 401
+2025-11-24 10:05:18 ERROR: User authentication failed after retry attempts

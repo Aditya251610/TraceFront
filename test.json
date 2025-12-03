@@ -1,0 +1,137 @@
+{
+  "info": {
+    "_postman_id": "d32ea4f6-c748-4b70-a7d7-3cb943fdeaa5",
+    "name": "Expense Tracker Gateway Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "http://localhost:9090/auth/register",
+          "protocol": "http",
+          "host": [ "localhost" ],
+          "port": "9090",
+          "path": [ "auth", "register" ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"aditya@test.com\",\n  \"password\": \"password123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "http://localhost:9090/auth/login",
+          "protocol": "http",
+          "host": [ "localhost" ],
+          "port": "9090",
+          "path": [ "auth", "login" ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"aditya@test.com\",\n  \"password\": \"password123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Transactions - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "http://localhost:9090/transactions",
+          "protocol": "http",
+          "host": [ "localhost" ],
+          "port": "9090",
+          "path": [ "transactions" ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"type\": \"EXPENSE\",\n  \"amount\": 500,\n  \"category\": \"Food\",\n  \"note\": \"Pizza night\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Transactions - Get All",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "http://localhost:9090/transactions",
+          "protocol": "http",
+          "host": [ "localhost" ],
+          "port": "9090",
+          "path": [ "transactions" ]
+        }
+      }
+    },
+    {
+      "name": "Subscription - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "http://localhost:9090/subscriptions",
+          "protocol": "http",
+          "host": [ "localhost" ],
+          "port": "9090",
+          "path": [ "subscriptions" ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Netflix\",\n  \"amount\": 499,\n  \"cycle\": \"MONTHLY\",\n  \"nextRenewal\": \"2025-12-10\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Subscription - Get All",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "http://localhost:9090/subscriptions",
+          "protocol": "http",
+          "host": [ "localhost" ],
+          "port": "9090",
+          "path": [ "subscriptions" ]
+        }
+      }
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "exec": [
+          "if (pm.response.code === 200 && pm.response.json().token) {",
+          "    pm.collectionVariables.set(\"token\", pm.response.json().token);",
+          "    console.log(\"JWT Token stored successfully ✔\");",
+          "}",
+          ""
+        ]
+      }
+    }
+  ]
+}

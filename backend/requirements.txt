@@ -1,0 +1,10 @@
+fastapi==0.110.0
+uvicorn==0.29.0
+
+python-dotenv==1.0.1
+
+httpx==0.27.0
+ujson==5.10.0         # Fast JSON (pure C) – replaces orjson & pydantic
+
+# OPTIONAL: for schema validation without pydantic
+jsonschema==4.23.0
